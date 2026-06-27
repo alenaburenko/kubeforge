@@ -148,11 +148,15 @@ async function bootstrap() {
     console.log("Production static build directory integrated successfully.");
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server is running at http://0.0.0.0:${PORT}`);
-  });
+  if (process.env.VERCEL !== "1") {
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server is running at http://0.0.0.0:${PORT}`);
+    });
+  }
 }
 
 bootstrap().catch((err) => {
   console.error("Server boot bootstrap crash:", err);
 });
+
+export default app;
